@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portfolio of Ashwinkumar Mukka — Senior React and Node.js Full Stack Software Engineer, Lead Software Engineer at Frontier Communications." />
+<link rel="icon" href="data:," />
+<title>Ashwin Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f8; --bg-2:#eef1f4; --surface:#ffffff; --surface-2:#eef3f1;
+    --ink:#101820; --ink-2:#3d4a56; --ink-3:#6b7a88;
+    --line:#d9e0e6; --line-strong:#b9c6cf;
+    --accent:#0a6e5c; --accent-2:#084c3f; --accent-soft:#d9ede8;
+    --amber:#b7791f; --amber-soft:#fbf0d3;
+    --nav-bg:rgba(244,246,248,.92);
+    --shadow:0 18px 40px rgba(16,24,32,.08);
+    --radius:18px;
+    --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1216; --bg-2:#0f181d; --surface:#141f26; --surface-2:#162822;
+      --ink:#edf3f2; --ink-2:#b8c6c9; --ink-3:#8a9aa0;
+      --line:#26363f; --line-strong:#3a4f5a;
+      --accent:#3ec9a7; --accent-2:#7fe0c3; --accent-soft:#17352d;
+      --amber:#e6b84d; --amber-soft:#2e2612;
+      --nav-bg:rgba(12,18,22,.92);
+      --shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0; font-family:"Manrope",system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 22px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* Nav */
+  .topnav{position:sticky; top:0; z-index:40; background:var(--nav-bg); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  .topnav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 0}
+  .brand{font-family:"Sora",sans-serif; font-weight:800; letter-spacing:-.02em; font-size:17px; color:var(--ink); white-space:nowrap}
+  .brand span{color:var(--accent)}
+  .navlinks{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end}
+  .navlinks a{color:var(--ink-2); font-weight:700; font-size:14px; padding:10px 12px; border-radius:999px; min-height:40px; display:inline-flex; align-items:center}
+  .navlinks a:hover{background:var(--surface); text-decoration:none; color:var(--ink)}
+  .navlinks a.active{background:var(--accent); color:#fff}
+  @media (prefers-color-scheme: dark){ .navlinks a.active{color:#06231c} }
+  @media (max-width:640px){ .navlinks a{padding:8px 9px; font-size:13px} .brand{font-size:15px} }
+
+  /* Hero */
+  .hero{padding:52px 0 36px; background:
+    radial-gradient(700px 340px at 92% -40px, var(--accent-soft), transparent 65%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:28px; align-items:start}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr} .hero{padding-top:36px} }
+  .status{display:inline-flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:7px 12px; font-size:13px; font-weight:700; color:var(--ink-2)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent); box-shadow:0 0 0 5px var(--accent-soft)}
+  h1{font-family:"Sora",sans-serif; font-size:clamp(40px,6.2vw,68px); line-height:.98; letter-spacing:-.04em; margin:18px 0 12px; font-weight:800}
+  h1 em{font-style:normal; color:var(--accent)}
+  .role{font-size:clamp(18px,2.4vw,23px); font-weight:800; line-height:1.3; color:var(--ink)}
+  .lede{font-size:17px; color:var(--ink-2); max-width:62ch; margin:14px 0 0}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 18px; border-radius:999px; font-weight:800; font-size:15px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); cursor:pointer}
+  .btn:hover{text-decoration:none; transform:translateY(-1px)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#06231c} }
+  .btn.small{min-height:40px; padding:8px 14px; font-size:14px}
+  .hero-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+  .hero-card h3{margin:0 0 4px; font-family:"Sora",sans-serif; font-size:16px}
+  .hero-card p{margin:0; color:var(--ink-2); font-size:14px}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+  .stat{border:1px solid var(--line); border-radius:14px; padding:14px; background:var(--bg)}
+  .stat b{display:block; font-family:"Sora",sans-serif; font-size:26px; line-height:1; letter-spacing:-.03em}
+  .stat span{font-size:12.5px; font-weight:700; color:var(--ink-3); text-transform:uppercase; letter-spacing:.06em}
+  .contact-lines{margin-top:16px; display:grid; gap:8px; font-size:14px}
+  .contact-lines a{font-weight:700; word-break:break-all}
+  .copied{font-size:13px; color:var(--accent); font-weight:800; min-height:20px}
+
+  /* Sections */
+  section{padding:52px 0}
+  section.alt{background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .section-head{max-width:720px; margin-bottom:26px}
+  .section-head h2{font-family:"Sora",sans-serif; font-size:clamp(28px,4vw,38px); letter-spacing:-.03em; line-height:1.05; margin:0 0 10px}
+  .section-head p{margin:0; color:var(--ink-2); font-size:16.5px}
+  .label{font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; display:block}
+
+  /* Highlights */
+  .highlights{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  @media (max-width:760px){ .highlights{grid-template-columns:1fr} }
+  .hl{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .hl .where{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:600}
+  .hl h3{font-family:"Sora",sans-serif; margin:8px 0 8px; font-size:19px; line-height:1.25; letter-spacing:-.01em}
+  .hl p{margin:0; color:var(--ink-2); font-size:15px}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+  .tag{font-size:12.5px; font-weight:700; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--line); padding:5px 9px; border-radius:999px}
+
+  /* Experience */
+  .exp-list{display:grid; gap:14px}
+  .exp{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .exp-head{width:100%; text-align:left; background:none; border:0; cursor:pointer; padding:20px 22px; display:grid; grid-template-columns:1fr auto; gap:14px; align-items:start; color:var(--ink); font-family:inherit}
+  .exp-head:hover{background:var(--bg)}
+  .exp-head h3{margin:0; font-family:"Sora",sans-serif; font-size:19px; letter-spacing:-.01em}
+  .exp-head .company{color:var(--accent); font-weight:800}
+  .exp-meta{color:var(--ink-3); font-size:13.5px; font-weight:700; margin-top:3px}
+  .exp-body{padding:0 22px 22px; display:none}
+  .exp.open .exp-body{display:block}
+  .exp-body ul{margin:6px 0 0; padding-left:20px; color:var(--ink-2); font-size:15px}
+  .exp-body li{margin:7px 0}
+  .exp-body li::marker{color:var(--accent)}
+  .env{margin-top:14px; font-size:13px; color:var(--ink-3); background:var(--bg); border:1px dashed var(--line-strong); border-radius:12px; padding:10px 12px}
+  .env b{color:var(--ink-2)}
+  .chev{width:36px;height:36px; border-radius:50%; border:1px solid var(--line-strong); display:grid; place-items:center; font-size:18px; flex:none; transition:transform .2s; background:var(--surface)}
+  .exp.open .chev{transform:rotate(45deg)}
+  .current-pill{display:inline-block; background:var(--amber-soft); color:var(--amber); border:1px solid var(--line); font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:999px; vertical-align:middle; margin-left:8px}
+
+  /* Skills */
+  .filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px}
+  .filter{border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); border-radius:999px; padding:9px 15px; font-weight:800; font-size:14px; cursor:pointer; min-height:44px}
+  .filter.active{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .skill-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:900px){ .skill-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .skill-grid{grid-template-columns:1fr} }
+  .skill-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .skill-card h3{margin:0 0 12px; font-family:"Sora",sans-serif; font-size:16px}
+  .skill-card ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:7px}
+  .skill-card li{font-size:13.5px; font-weight:700; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:6px 10px; color:var(--ink-2)}
+  .skill-card.hidden{display:none}
+
+  /* Education / practices */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:760px){ .two-col{grid-template-columns:1fr} }
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .panel h3{font-family:"Sora",sans-serif; margin:0 0 14px; font-size:18px}
+  .edu-item{padding:12px 0; border-top:1px solid var(--line)}
+  .edu-item:first-of-type{border-top:0; padding-top:0}
+  .edu-item b{display:block; font-size:16px}
+  .edu-item span{color:var(--ink-2); font-size:14.5px}
+  .checklist{list-style:none; margin:0; padding:0; display:grid; gap:10px; color:var(--ink-2); font-size:15px}
+  .checklist li{display:flex; gap:10px}
+  .checklist li::before{content:"✓"; color:var(--accent); font-weight:900; flex:none}
+
+  /* Contact */
+  .contact-band{background:var(--ink); color:var(--bg); border-radius:24px; padding:34px; display:grid; grid-template-columns:1.3fr .7fr; gap:24px; align-items:center}
+  @media (max-width:760px){ .contact-band{grid-template-columns:1fr; padding:26px} }
+  .contact-band h2{font-family:"Sora",sans-serif; font-size:clamp(26px,4vw,36px); letter-spacing:-.03em; line-height:1.1; margin:0 0 10px}
+  .contact-band p{margin:0; opacity:.85; font-size:16px}
+  .contact-actions{display:grid; gap:10px}
+  .contact-actions .btn{width:100%; background:transparent; color:inherit; border-color:currentColor}
+  .contact-actions .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  @media (prefers-color-scheme: dark){ .contact-actions .btn.primary{color:#06231c} }
+
+  footer{padding:28px 0 36px; color:var(--ink-3); font-size:13.5px}
+  footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+  .reveal{opacity:1; transform:none}
+  .reveal.visible{opacity:1; transform:none}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Portfolio sections">
+  <div class="wrap topnav-inner">
+    <div class="brand">Ashwinkumar <span>Mukka</span></div>
+    <div class="navlinks" id="navLinks">
+      <a href="#highlights">Highlights</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="status"><span class="dot" aria-hidden="true"></span> Lead Software Engineer · Frontier Communications · Dallas, TX</span>
+      <h1>Building enterprise web apps that <em>scale, stay secure,</em> and ship fast.</h1>
+      <p class="role">Ashwinkumar Mukka — Senior React &amp; Node.js Full Stack Software Engineer</p>
+      <p class="lede">11+ years building enterprise web applications with React, TypeScript and Node.js — from reusable component libraries and micro-frontends to GraphQL &amp; REST APIs, server-side rendering, and secure authentication. Previously at GameStop, JC Penney, United Airlines and Ulta Beauty.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="mailto:mukkashwinkumar@gmail.com">✉ Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/ashwin-m-b55855ba" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="#experience">View experience ↓</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="At a glance">
+      <h3>At a glance</h3>
+      <p>Full lifecycle ownership — design, development, testing, deployment and production support — in Agile teams, with code reviews and mentoring.</p>
+      <div class="stats">
+        <div class="stat"><b>11+</b><span>Years experience</span></div>
+        <div class="stat"><b>10</b><span>Microsites on one library</span></div>
+        <div class="stat"><b>6+</b><span>Enterprise brands</span></div>
+        <div class="stat"><b>Lead</b><span>Current level</span></div>
+      </div>
+      <div class="contact-lines">
+        <div>📧 <a href="mailto:mukkashwinkumar@gmail.com">mukkashwinkumar@gmail.com</a></div>
+        <div>📞 <a href="tel:+18583490598">858-349-0598</a></div>
+        <div>💼 <a href="https://www.linkedin.com/in/ashwin-m-b55855ba" target="_blank" rel="noopener">linkedin.com/in/ashwin-m-b55855ba</a></div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+        <button class="btn small" type="button" id="copyEmailBtn">Copy email</button>
+        <span class="copied" id="copyMsg" aria-live="polite"></span>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <!-- HIGHLIGHTS -->
+  <section id="highlights">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="label">Selected work</span>
+        <h2>Work that shows the range</h2>
+        <p>Large migrations, shared platforms and customer-facing flows across retail, telecom, airlines and beauty commerce.</p>
+      </div>
+      <div class="highlights">
+        <article class="hl reveal">
+          <div class="where">GameStop · 2021–2023</div>
+          <h3>Product page migration off Salesforce Commerce Cloud</h3>
+          <p>Migrated and redesigned the Product Description Page into a React + TypeScript application, built a shared component library with React Hooks, and used Akamai routing to split and switch traffic between the old and new sites.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js SSR</span><span class="tag">Express.js</span><span class="tag">Docker</span><span class="tag">GraphQL</span></div>
+        </article>
+        <article class="hl reveal">
+          <div class="where">JC Penney · 2020–2021</div>
+          <h3>One component library, 10 microsites</h3>
+          <p>Built React / Redux-Saga applications for stores and customer service centres with role-based feature access, shipped features across multiple microsites in a micro-frontend architecture, and maintained the shared library all 10 microsites consumed.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Redux-Saga</span><span class="tag">Micro-frontends</span><span class="tag">RBAC</span><span class="tag">Cypress</span><span class="tag">AWS</span></div>
+        </article>
+        <article class="hl reveal">
+          <div class="where">Frontier Communications · 2023–Present</div>
+          <h3>Lead front-end for enterprise applications</h3>
+          <p>Leading development with Next.js, React and Node.js — Express.js backend services and REST APIs secured with OAuth 2.0 / OIDC / JWT and role-based access, Redux Toolkit state, Playwright end-to-end tests, and mentoring junior developers.</p>
+          <div class="tags"><span class="tag">Next.js</span><span class="tag">Redux Toolkit</span><span class="tag">OAuth / OIDC / JWT</span><span class="tag">Playwright</span><span class="tag">Docker</span></div>
+        </article>
+        <article class="hl reveal">
+          <div class="where">Ulta Beauty · 2017 &amp; 2019</div>
+          <h3>Commerce redesign — home, cart &amp; checkout</h3>
+          <p>As on-site lead, redesigned the mobile and desktop site, home page, cart, checkout and apply-and-buy flows with React and Redux-Saga, Node.js SSR with Redis caching, Afterpay and PayPal on checkout, and ADA/AA accessibility compliance.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Redux-Saga</span><span class="tag">Node.js SSR</span><span class="tag">Redis</span><span class="tag">ADA / WCAG</span></div>
+        </article>
+        <article class="hl reveal">
+          <div class="where">United Airlines · 2019–2020</div>
+          <h3>GraphQL app on AWS AppSync &amp; Amplify</h3>
+          <p>Built a React application with GraphQL (Apollo Client, hooks and providers), custom hooks and React Context, backed by AWS AppSync, Amplify and DynamoDB — plus reporting dashboards with d3 charts and OAM authentication.</p>
+          <div class="tags"><span class="tag">GraphQL / Apollo</span><span class="tag">AWS AppSync</span><span class="tag">DynamoDB</span><span class="tag">Jest</span><span class="tag">d3</span></div>
+        </article>
+        <article class="hl reveal">
+          <div class="where">HAVI Global · 2017–2019</div>
+          <h3>Cost Data Capture, built from scratch</h3>
+          <p>Created the application McDonald's suppliers use to forecast product costs 18 months ahead — React, Redux and Redux-Saga with test-driven development, Material UI theming, Swagger-mocked services and Azure cloud storage.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Material UI</span><span class="tag">TDD · Jest</span><span class="tag">Azure</span><span class="tag">Swagger</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="label">Experience</span>
+        <h2>11+ years, role by role</h2>
+        <p>Tap any role to expand the details, technologies and outcomes.</p>
+      </div>
+      <div class="exp-list" id="expList">
+
+        <article class="exp open">
+          <button class="exp-head" type="button" aria-expanded="true">
+            <span><h3><span class="company">Frontier Communications</span> — Lead Software Engineer <span class="current-pill">Current</span></h3><div class="exp-meta">Dallas, TX · Dec 2023 – Present</div></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="exp-body">
+            <ul>
+              <li>Lead front-end development of enterprise web applications using Next.js, React and Node.js, building backend services and REST APIs with Express.js, working with cross-functional teams through Agile planning, standups and retrospectives.</li>
+              <li>Build reusable React components and manage application state with Redux Toolkit and Redux; integrate REST APIs with Axios, handling asynchronous requests, errors and responses.</li>
+              <li>Secure APIs with OAuth 2.0, OpenID Connect and JWT with role-based access control.</li>
+              <li>Own code quality through unit testing with React Testing Library and end-to-end testing with Playwright; containerise with Docker; mentor junior developers on coding standards and best practices.</li>
+              <li>Monitor and improve application performance and reliability; troubleshoot complex production issues and coordinate testing, validation and defect fixes.</li>
+              <li>Integrate third-party APIs into existing systems and collaborate with business analysts and project managers on requirements, plans and timelines.</li>
+            </ul>
+            <div class="env"><b>Environment:</b> Next.js, React, Redux Toolkit, Redux, Axios, Node.js, Express.js, HTML5, CSS3, React Testing Library, Playwright, Docker, GitHub</div>
+          </div>
+        </article>
+
+        <article class="exp">
+          <button class="exp-head" type="button" aria-expanded="false">
+            <span><h3><span class="company">GameStop</span> — Software Engineer II</h3><div class="exp-meta">Dallas, TX · Oct 2021 – Dec 2023</div></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="exp-body">
+            <ul>
+              <li>Migrated and redesigned the Product Description Page from Salesforce Commerce Cloud into a React + TypeScript application, and built a shared component library with React Hooks.</li>
+              <li>Managed state with Zustand and Redux Toolkit, styled with Tailwind CSS, and implemented server-side rendering with Node.js and Express.js; containerised the application with Docker for deployment.</li>
+              <li>Implemented the UI from Figma designs; implemented GraphQL queries and mutations and REST integrations with Axios, securing APIs with OAuth 2.0, OpenID Connect and JWT.</li>
+              <li>Handled Akamai routing to split and switch traffic between the old and new sites.</li>
+              <li>Wrote unit and accessibility test cases with React Testing Library and conducted code reviews, while maintaining features in the existing Salesforce Commerce Cloud codebase.</li>
+            </ul>
+            <div class="env"><b>Environment:</b> React, TypeScript, Zustand, Redux Toolkit, GraphQL, Axios, Node.js (SSR), Express.js, Docker, Tailwind CSS, HTML5, React Testing Library, GitLab</div>
+          </div>
+        </article>
+
+        <article class="exp">
+          <button class="exp-head" type="button" aria-expanded="false">
+            <span><h3><span class="company">JC Penney</span> — Software Engineer II</h3><div class="exp-meta">Plano, TX · Feb 2020 – Oct 2021</div></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="exp-body">
+            <ul>
+              <li>Developed React, Redux and Redux-Saga applications used in stores and customer service centres, including role-based feature access across store systems and service centres.</li>
+              <li>Built and shipped features across multiple microsites in a micro-frontend architecture, and maintained a shared component library consumed by 10 microsites, releasing new versions as required.</li>
+              <li>Ran a GraphQL proof of concept and wrote GraphQL queries, mutations, fragments and directives; used Sass for component styling.</li>
+              <li>Wrote unit tests to meet code, branch, line and function coverage requirements and end-to-end tests with Cypress; conducted peer code reviews and worked in Scrum ceremonies with an offshore team in Bengaluru.</li>
+            </ul>
+            <div class="env"><b>Environment:</b> React, Redux, Redux-Saga, GraphQL, Node.js, Sass, HTML5, Webpack, AWS, Java, Bitbucket, Jira, Confluence</div>
+          </div>
+        </article>
+
+        <article class="exp">
+          <button class="exp-head" type="button" aria-expanded="false">
+            <span><h3><span class="company">United Airlines</span> — Senior UI Developer</h3><div class="exp-meta">Chicago, IL · Sep 2019 – Feb 2020</div></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="exp-body">
+            <ul>
+              <li>Built a React application with GraphQL (Apollo Client, hooks and providers), custom hooks and React Context for shared state; defined GraphQL schemas, queries and mutations.</li>
+              <li>Worked with AWS AppSync, Amplify and DynamoDB for data, and integrated OAM authentication for user sign-in.</li>
+              <li>Wrote unit tests with Jest, Enzyme and React Testing Library; enforced lint rules and code coverage with pre-commit hooks and peer code reviews.</li>
+              <li>Built reporting dashboards with d3 (pie and bar charts) and reusable styled-components; developed a Vue.js proof of concept.</li>
+            </ul>
+            <div class="env"><b>Environment:</b> React, GraphQL, Apollo, Styled Components, Jest, Enzyme, React Testing Library, Node.js, Webpack, AWS (AppSync, Amplify, DynamoDB), Git</div>
+          </div>
+        </article>
+
+        <article class="exp">
+          <button class="exp-head" type="button" aria-expanded="false">
+            <span><h3><span class="company">Ulta Beauty</span> — Senior UI Developer (On-site Lead)</h3><div class="exp-meta">Bolingbrook, IL · Feb 2017 – Oct 2017 · Feb 2019 – Sep 2019</div></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="exp-body">
+            <ul>
+              <li>Led on-site front-end delivery: redesigned the mobile and desktop site, home page, cart, checkout and apply-and-buy flows with React, Redux and Redux-Saga.</li>
+              <li>Built standalone reusable React components used across teams; implemented server-side rendering for selected pages with Node.js and Redis caching for real-time data.</li>
+              <li>Integrated Afterpay and PayPal on checkout, and third-party services including Salesforce, Omniture, Borderfree, Qubit and Reflektion; internationalised the app with react-intl.</li>
+              <li>Maintained ADA/AA accessibility compliance and screen-reader support, wrote Jest/Enzyme tests, and enforced code quality with ESLint rules and pre-commit hooks.</li>
+            </ul>
+            <div class="env"><b>Environment:</b> React, Redux, Redux-Saga, Jest, Enzyme, Node.js (SSR), Sass, Bootstrap, Redis, RESTful services, Git</div>
+          </div>
+        </article>
+
+        <article class="exp">
+          <button class="exp-head" type="button" aria-expanded="false">
+            <span><h3><span class="company">HAVI Global</span> — Senior UI Developer</h3><div class="exp-meta">Downers Grove, IL · Oct 2017 – Feb 2019</div></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="exp-body">
+            <ul>
+              <li>Built the Cost Data Capture application from scratch for McDonald's suppliers to forecast product costs for 18 months, using React, Redux and Redux-Saga with test-driven development (Jest/Enzyme).</li>
+              <li>Created reusable components, used Material UI theming with Sass, and designed web services to match UI needs, mocking service calls with Swagger in development.</li>
+              <li>Stored UI-entered data in Azure cloud services and worked with a C# .NET backend; conducted code reviews and coordinated with globally distributed teams.</li>
+            </ul>
+            <div class="env"><b>Environment:</b> React, Redux, Redux-Saga, Jest, Enzyme, Node.js, Sass, Material UI, Azure, C# .NET, Git</div>
+          </div>
+        </article>
+
+        <article class="exp">
+          <button class="exp-head" type="button" aria-expanded="false">
+            <span><h3>Earlier experience — Nokia · T-Mobile · Walmart</h3><div class="exp-meta">2015 – 2017 · Chicago, Seattle &amp; Bentonville (via UST Global)</div></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="exp-body">
+            <ul>
+              <li><b>Nokia (Jul 2016 – Jan 2017):</b> UI / Front End Developer in Chicago, IL.</li>
+              <li><b>T-Mobile, UST Global (Feb 2015 – Jul 2016):</b> Seattle, WA — including roles and permissions work.</li>
+              <li><b>Walmart, UST Global (Jul 2015 – Jan 2016):</b> Bentonville, AR.</li>
+              <li>Built responsive React and AngularJS components, created Node.js CLI tooling, and wrote unit and end-to-end tests (Karma, Jasmine, Mocha, Protractor) across web and mobile, including Zebra devices.</li>
+              <li>Early career: Master's academic project at Tennessee Tech University (2014); Jr. Web Application Developer, Sudaksha Education Enterprise (2012–2013); Jr. Software Engineer, 3Edge Solutions, India (2012).</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="label">Technical skills</span>
+        <h2>The stack, grouped the way teams hire for it</h2>
+        <p>Filter by area to scan quickly — frontend, backend, testing, cloud and engineering practices.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter skills">
+        <button class="filter active" type="button" data-filter="all">All skills</button>
+        <button class="filter" type="button" data-filter="frontend">Frontend</button>
+        <button class="filter" type="button" data-filter="backend">APIs &amp; Backend</button>
+        <button class="filter" type="button" data-filter="testing">Testing</button>
+        <button class="filter" type="button" data-filter="cloud">Cloud &amp; Tools</button>
+        <button class="filter" type="button" data-filter="practices">Practices</button>
+      </div>
+      <div class="skill-grid" id="skillGrid">
+        <div class="skill-card" data-cat="frontend">
+          <h3>Frontend</h3>
+          <ul><li>React — Hooks, Context, custom hooks</li><li>Next.js (SSR)</li><li>TypeScript</li><li>JavaScript (ES6+)</li><li>HTML5 · CSS3 · Sass</li><li>Tailwind CSS</li><li>Styled Components</li><li>Material UI</li><li>Redux · Redux Toolkit</li><li>Redux-Saga · Zustand</li><li>React Router</li><li>React Intl</li></ul>
+        </div>
+        <div class="skill-card" data-cat="backend">
+          <h3>APIs &amp; Backend</h3>
+          <ul><li>Node.js — SSR &amp; CLI tooling</li><li>Express.js</li><li>RESTful APIs</li><li>GraphQL — Apollo Client</li><li>Queries · Mutations · Fragments</li><li>Axios</li><li>OAuth 2.0 · OIDC · JWT · SSO</li><li>Role-based access (RBAC)</li><li>SQL · DynamoDB · Redis</li><li>Swagger</li></ul>
+        </div>
+        <div class="skill-card" data-cat="testing">
+          <h3>Testing</h3>
+          <ul><li>Jest</li><li>React Testing Library</li><li>Playwright</li><li>Cypress</li><li>Enzyme</li><li>Mocha · Chai</li><li>Jasmine · Karma</li><li>Protractor</li><li>TDD</li><li>Coverage enforcement</li></ul>
+        </div>
+        <div class="skill-card" data-cat="cloud">
+          <h3>Cloud &amp; Tools</h3>
+          <ul><li>AWS — AppSync, Amplify, DynamoDB</li><li>Azure</li><li>Docker</li><li>Git · GitHub · GitLab · Bitbucket</li><li>Webpack · npm</li><li>GitLab Actions · CI/CD</li><li>Figma</li><li>Jira · Confluence</li><li>Salesforce Commerce Cloud</li></ul>
+        </div>
+        <div class="skill-card" data-cat="practices">
+          <h3>Practices</h3>
+          <ul><li>Agile / Scrum</li><li>Micro-frontends &amp; microsites</li><li>Shared component libraries</li><li>Code reviews</li><li>Mentoring</li><li>ADA / WCAG accessibility</li><li>SEO</li><li>Performance optimisation</li><li>Pre-commit hooks</li><li>Secure coding</li></ul>
+        </div>
+        <div class="skill-card" data-cat="frontend backend">
+          <h3>Where the depth is</h3>
+          <ul><li>Reusable component architecture</li><li>State management at scale</li><li>SSR with Next.js &amp; Node.js</li><li>Secure auth &amp; RBAC</li><li>Enterprise integrations</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="label">Background</span>
+        <h2>Education &amp; how I work</h2>
+      </div>
+      <div class="two-col">
+        <div class="panel reveal">
+          <h3>Education</h3>
+          <div class="edu-item"><b>Master's in Computer Science</b><span>Northwest Missouri State University</span></div>
+          <div class="edu-item"><b>Bachelor's in Computer Science</b><span>JNTU — Hyderabad, India</span></div>
+          <div class="edu-item"><b>Master's academic project</b><span>Tennessee Tech University · Jun – Nov 2014</span></div>
+        </div>
+        <div class="panel reveal">
+          <h3>How I work as a senior engineer</h3>
+          <ul class="checklist">
+            <li>Own technical solutions from design through production deployment</li>
+            <li>Evaluate trade-offs and recommend scalable, maintainable solutions</li>
+            <li>Follow secure coding standards for enterprise applications</li>
+            <li>Mentor junior developers through design discussions and code reviews</li>
+            <li>Collaborate with architects, product owners, designers and QA — and communicate technical decisions clearly</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-band reveal">
+        <div>
+          <h2>Let's talk about your next React / Node.js role.</h2>
+          <p>Senior and lead full stack roles — React, TypeScript, Next.js, Node.js and Express.js. Fastest way to reach me is email or LinkedIn.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn primary" href="mailto:mukkashwinkumar@gmail.com">mukkashwinkumar@gmail.com</a>
+          <a class="btn" href="tel:+18583490598">Call · 858-349-0598</a>
+          <a class="btn" href="https://www.linkedin.com/in/ashwin-m-b55855ba" target="_blank" rel="noopener">LinkedIn profile ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Ashwinkumar Mukka · Dallas, TX</span>
+    <span>Senior React &amp; Node.js Full Stack Software Engineer</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Experience expand / collapse
+  var heads = document.querySelectorAll('.exp-head');
+  heads.forEach(function(head){
+    head.addEventListener('click', function(){
+      var card = head.closest('.exp');
+      var open = card.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // Skills filter
+  var filters = document.querySelectorAll('.filter');
+  var cards = document.querySelectorAll('.skill-card');
+  filters.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filters.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var cats = (card.getAttribute('data-cat')||'').split(' ');
+        var show = (f === 'all') || cats.indexOf(f) !== -1;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  // Copy email
+  var copyBtn = document.getElementById('copyEmailBtn');
+  var copyMsg = document.getElementById('copyMsg');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var email = 'mukkashwinkumar@gmail.com';
+      function done(){ copyMsg.textContent = 'Copied ✓'; setTimeout(function(){ copyMsg.textContent=''; }, 2200); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = email; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ copyMsg.textContent = email; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  // Active nav on scroll
+  var navLinks = document.querySelectorAll('#navLinks a');
+  var sections = [];
+  navLinks.forEach(function(a){
+    var id = a.getAttribute('href');
+    if(id && id.charAt(0)==='#'){ var el = document.querySelector(id); if(el) sections.push({a:a, el:el}); }
+  });
+  function onScroll(){
+    var y = window.scrollY + 140;
+    var current = null;
+    sections.forEach(function(s){ if(s.el.offsetTop <= y) current = s; });
+    navLinks.forEach(function(a){ a.classList.remove('active'); });
+    if(current) current.a.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Reveal on scroll
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, {threshold: 0.08});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('visible'); });
+  }
+})();
+</script>
+</body>
+</html>
